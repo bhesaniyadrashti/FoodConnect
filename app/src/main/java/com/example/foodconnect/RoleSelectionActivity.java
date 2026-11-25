@@ -3,6 +3,7 @@ package com.example.foodconnect;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,15 +21,21 @@ public class RoleSelectionActivity extends AppCompatActivity {
         btnReceiver = findViewById(R.id.btnReceiver);
 
         btnDonor.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Donor selected",
-                    Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(
+                    RoleSelectionActivity.this,
+                    DonorDashboardActivity.class
+            );
+
+            startActivity(intent);
         });
 
         btnNGO.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "NGO selected",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(
+                    RoleSelectionActivity.this,
+                    NGODashboardActivity.class
+            );
+            startActivity(intent);
         });
 
         btnReceiver.setOnClickListener(v -> {

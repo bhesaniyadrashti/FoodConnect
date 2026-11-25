@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5FFF7"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Add Food Donation"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#168447"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Food Name"
+            android:textStyle="bold"
+            android:textColor="#222222"/>
+
+        <EditText
+            android:id="@+id/etFoodName"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Example: Vegetable Pulao"
+            android:inputType="textCapWords"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Food Category"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <Spinner
+            android:id="@+id/spFoodCategory"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quantity (Number of Plates)"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Example: 20"
+            android:inputType="number"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Preparation Date and Time"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etPreparationTime"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Example: 25-11-2026, 10:00 AM"
+            android:inputType="text"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Expiry Date and Time"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etExpiryTime"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Example: 25-11-2026, 04:00 PM"
+            android:inputType="text"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pickup Location"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etLocation"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Enter food pickup address"
+            android:inputType="textPostalAddress"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Description"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Enter additional food details"
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:backgroundTint="#168447"/>
+
+
+        <ImageView
+            android:id="@+id/ivFoodImage"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="Selected food image"
+            android:layout_marginTop="15dp"/>
+
+        <Button
+            android:id="@+id/btnUploadImage"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="📷 Upload Food Image"
+            android:textColor="#168447"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="20dp"/>
+
+        <Button
+            android:id="@+id/btnSubmitDonation"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="SUBMIT DONATION"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#168447"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+</ScrollView>

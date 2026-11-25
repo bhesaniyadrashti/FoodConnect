@@ -1,10 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DonorDashboardActivity">
+    android:background="#F5FFF7">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🍲 FoodConnect"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#168447"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Welcome, Donor! 👋"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="30dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your small contribution can make a big difference."
+            android:textSize="15sp"
+            android:textColor="#666666"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="25dp"/>
+
+        <Button
+            android:id="@+id/btnAddFood"
+            android:layout_width="match_parent"
+            android:layout_height="75dp"
+            android:text="➕  Add Food Donation"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#168447"/>
+
+        <Button
+            android:id="@+id/btnMyDonations"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="🍱  My Donations"
+            android:textSize="16sp"
+            android:textColor="#168447"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="18dp"/>
+
+        <Button
+            android:id="@+id/btnDonationRequests"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="📩  Donation Requests"
+            android:textSize="16sp"
+            android:textColor="#168447"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="15dp"/>
+
+        <Button
+            android:id="@+id/btnDonationHistory"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="📋  Donation History"
+            android:textSize="16sp"
+            android:textColor="#168447"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="15dp"/>
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="LOGOUT"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D32F2F"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

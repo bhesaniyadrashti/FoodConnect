@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5FFF7">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🍲 FoodConnect"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#168447"
+            android:gravity="center"
+            android:layout_marginTop="25dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NGO Dashboard"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find food donations and help people in need."
+            android:textSize="15sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="30dp"/>
+
+        <Button
+            android:id="@+id/btnBrowseFood"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="BROWSE AVAILABLE FOOD"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#168447"/>
+
+        <Button
+            android:id="@+id/btnMyRequests"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="MY FOOD REQUESTS"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#168447"
+            android:layout_marginTop="15dp"/>
+
+        <Button
+            android:id="@+id/btnNGOHistory"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="REQUEST HISTORY"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#168447"
+            android:layout_marginTop="15dp"/>
+
+        <Button
+            android:id="@+id/btnNGOLogout"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="LOGOUT"
+            android:textColor="#168447"
+            android:textStyle="bold"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="35dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

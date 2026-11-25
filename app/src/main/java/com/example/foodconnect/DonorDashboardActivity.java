@@ -1,24 +1,78 @@
 package com.example.foodconnect;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class DonorDashboardActivity extends AppCompatActivity {
+
+    Button btnAddFood, btnMyDonations;
+    Button btnDonationRequests, btnDonationHistory;
+    Button btnLogout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_donor_dashboard);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        btnAddFood = findViewById(R.id.btnAddFood);
+        btnMyDonations = findViewById(R.id.btnMyDonations);
+        btnDonationRequests = findViewById(R.id.btnDonationRequests);
+        btnDonationHistory = findViewById(R.id.btnDonationHistory);
+        btnLogout = findViewById(R.id.btnLogout);
+
+        btnAddFood.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    DonorDashboardActivity.this,
+                    AddFoodActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+        btnMyDonations.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    DonorDashboardActivity.this,
+                    MyDonationsActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+        btnDonationRequests.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    DonorDashboardActivity.this,
+                    DonationRequestsActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+        btnDonationHistory.setOnClickListener(v -> {
+            Intent intent = new Intent(DonorDashboardActivity.this,
+                    DonationHistoryActivity.class);
+            startActivity(intent);
+        });
+        btnLogout.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    DonorDashboardActivity.this,
+                    MainActivity.class
+            );
+
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                            Intent.FLAG_ACTIVITY_NEW_TASK
+            );
+
+            startActivity(intent);
+            finish();
         });
     }
 }
