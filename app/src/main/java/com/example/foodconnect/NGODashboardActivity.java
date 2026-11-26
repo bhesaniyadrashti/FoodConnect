@@ -26,11 +26,20 @@ public class NGODashboardActivity extends AppCompatActivity {
                     NGODashboardActivity.this,
                     BrowseFoodActivity.class
             );
+
+            intent.putExtra("USER_ROLE", "NGO");
+
             startActivity(intent);
         });
 
         btnMyRequests.setOnClickListener(v -> {
-            Intent intent = new Intent(NGODashboardActivity.this, MyRequestsActivity.class);
+            Intent intent = new Intent(
+                    NGODashboardActivity.this,
+                    MyRequestsActivity.class
+            );
+
+            intent.putExtra("USER_ROLE", "NGO");
+
             startActivity(intent);
         });
 

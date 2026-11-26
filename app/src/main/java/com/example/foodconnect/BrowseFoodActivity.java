@@ -16,6 +16,7 @@ import org.json.JSONObject;
 
 public class BrowseFoodActivity extends AppCompatActivity {
 
+    String userRole = "NGO";
     TextView tvAvailableCount, tvNoFood;
     LinearLayout foodContainer;
 
@@ -23,6 +24,12 @@ public class BrowseFoodActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_browse_food);
+
+        userRole = getIntent().getStringExtra("USER_ROLE");
+
+        if (userRole == null) {
+            userRole = "NGO";
+        }
 
         tvAvailableCount = findViewById(R.id.tvAvailableCount);
         tvNoFood = findViewById(R.id.tvNoFood);
@@ -116,7 +123,7 @@ public class BrowseFoodActivity extends AppCompatActivity {
                         JSONObject request = new JSONObject();
 
                         request.put("foodName", foodName);
-                        request.put("requester", "NGO");
+                        request.put("requester", userRole);
                         request.put("quantity", quantity);
                         request.put("phone", "Not provided");
                         request.put("location", location);

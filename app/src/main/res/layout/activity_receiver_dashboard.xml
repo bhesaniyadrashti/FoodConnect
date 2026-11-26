@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5FFF7">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🍲 FoodConnect"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#168447"
+            android:gravity="center"
+            android:layout_marginTop="35dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome, Receiver!"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:gravity="center"
+            android:layout_marginTop="30dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find food, request meals and reduce food waste."
+            android:textSize="16sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="35dp"/>
+
+        <Button
+            android:id="@+id/btnReceiverBrowseFood"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="BROWSE AVAILABLE FOOD"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:backgroundTint="#168447"
+            android:layout_marginBottom="18dp"/>
+
+        <Button
+            android:id="@+id/btnReceiverMyRequests"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="MY REQUESTS"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:backgroundTint="#168447"
+            android:layout_marginBottom="18dp"/>
+
+        <Button
+            android:id="@+id/btnReceiverHistory"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="REQUEST HISTORY"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:backgroundTint="#168447"
+            android:layout_marginBottom="18dp"/>
+
+        <Button
+            android:id="@+id/btnReceiverLogout"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="LOGOUT"
+            android:textColor="#168447"
+            android:textSize="16sp"
+            android:backgroundTint="#E8F5E9"
+            android:layout_marginTop="15dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

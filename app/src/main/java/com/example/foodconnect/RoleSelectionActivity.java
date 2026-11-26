@@ -39,9 +39,11 @@ public class RoleSelectionActivity extends AppCompatActivity {
         });
 
         btnReceiver.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Receiver selected",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(
+                    RoleSelectionActivity.this,
+                    ReceiverDashboardActivity.class
+            );
+            startActivity(intent);
         });
     }
 }
