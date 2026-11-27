@@ -1,24 +1,30 @@
 package com.example.foodconnect;
 
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.res.ColorStateList;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.UUID;
+
 public class BrowseFoodActivity extends AppCompatActivity {
 
     String userRole = "NGO";
+
     TextView tvAvailableCount, tvNoFood;
     LinearLayout foodContainer;
+
+    SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,19 +41,46 @@ public class BrowseFoodActivity extends AppCompatActivity {
         tvNoFood = findViewById(R.id.tvNoFood);
         foodContainer = findViewById(R.id.foodContainer);
 
+        preferences = getSharedPreferences(
+                "FoodConnectData", MODE_PRIVATE);
+
         loadAvailableFood();
     }
 
     private void loadAvailableFood() {
 
-        SharedPreferences preferences =
-                getSharedPreferences("FoodConnectData", MODE_PRIVATE);
-
-        String savedDonations =
-                preferences.getString("donations", "[]");
+        foodContainer.removeAllViews();
 
         try {
+
+            String savedDonations =
+                    preferences.getString("donations", "[]");
+
             JSONArray donations = new JSONArray(savedDonations);
+
+            // Give a unique ID to old donations that do not have one.
+            boolean changed = false;
+
+            for (int i = 0; i < donations.length(); i++) {
+
+                JSONObject donation = donations.getJSONObject(i);
+
+                if (!donation.has("donationId")) {
+
+                    donation.put(
+                            "donationId",
+                            UUID.randomUUID().toString()
+                    );
+
+                    changed = true;
+                }
+            }
+
+            if (changed) {
+                preferences.edit()
+                        .putString("donations", donations.toString())
+                        .apply();
+            }
 
             int availableCount = 0;
 
@@ -55,7 +88,8 @@ public class BrowseFoodActivity extends AppCompatActivity {
 
                 JSONObject donation = donations.getJSONObject(i);
 
-                String status = donation.optString("status", "Available");
+                String status = donation.optString(
+                        "status", "Available");
 
                 if (!status.equalsIgnoreCase("Available")) {
                     continue;
@@ -63,14 +97,27 @@ public class BrowseFoodActivity extends AppCompatActivity {
 
                 availableCount++;
 
-                String foodName = donation.optString("foodName", "Unknown Food");
-                String category = donation.optString("category", "Not specified");
-                String quantity = donation.optString("quantity", "0");
-                String expiry = donation.optString("expiry", "Not specified");
-                String location = donation.optString("location", "Not specified");
-                String description = donation.optString("description", "No description");
+                final String donationId =
+                        donation.optString("donationId");
 
-                // Create food card
+                String foodName =
+                        donation.optString("foodName", "Unknown Food");
+
+                String category =
+                        donation.optString("category", "Not specified");
+
+                String quantity =
+                        donation.optString("quantity", "0");
+
+                String expiry =
+                        donation.optString("expiry", "Not specified");
+
+                String location =
+                        donation.optString("location", "Not specified");
+
+                String description =
+                        donation.optString("description", "No description");
+
                 LinearLayout card = new LinearLayout(this);
                 card.setOrientation(LinearLayout.VERTICAL);
                 card.setPadding(25, 25, 25, 25);
@@ -85,16 +132,14 @@ public class BrowseFoodActivity extends AppCompatActivity {
                 cardParams.setMargins(0, 10, 0, 10);
                 card.setLayoutParams(cardParams);
 
-                // Food details
                 addText(card, "🍲 " + foodName, 21, true);
                 addText(card, "Category: " + category, 15, false);
                 addText(card, "Quantity: " + quantity + " plates", 15, false);
                 addText(card, "Expiry: " + expiry, 15, false);
                 addText(card, "Location: " + location, 15, false);
                 addText(card, "Description: " + description, 15, false);
-                addText(card, "Status: " + status, 15, true);
+                addText(card, "Status: Available", 15, true);
 
-                // Request Food Button
                 Button btnRequest = new Button(this);
 
                 btnRequest.setText("REQUEST FOOD");
@@ -104,24 +149,36 @@ public class BrowseFoodActivity extends AppCompatActivity {
                         ColorStateList.valueOf(0xFF168447)
                 );
 
+                // Prevent duplicate requests from the same role.
+                if (hasAlreadyRequested(donationId)) {
+
+                    btnRequest.setEnabled(false);
+                    btnRequest.setText("REQUESTED");
+                }
+
                 btnRequest.setOnClickListener(v -> {
 
                     try {
 
-                        // Use a different variable name to avoid conflicts
-                        SharedPreferences requestPreferences =
-                                getSharedPreferences(
-                                        "FoodConnectData",
-                                        MODE_PRIVATE
-                                );
+                        JSONArray requests = new JSONArray(
+                                preferences.getString("requests", "[]")
+                        );
 
-                        String savedRequests =
-                                requestPreferences.getString("requests", "[]");
+                        // Check again before saving.
+                        if (hasAlreadyRequested(donationId)) {
 
-                        JSONArray requests = new JSONArray(savedRequests);
+                            Toast.makeText(
+                                    BrowseFoodActivity.this,
+                                    "You have already requested this food.",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
+                            return;
+                        }
 
                         JSONObject request = new JSONObject();
 
+                        request.put("donationId", donationId);
                         request.put("foodName", foodName);
                         request.put("requester", userRole);
                         request.put("quantity", quantity);
@@ -131,7 +188,7 @@ public class BrowseFoodActivity extends AppCompatActivity {
 
                         requests.put(request);
 
-                        requestPreferences.edit()
+                        preferences.edit()
                                 .putString("requests", requests.toString())
                                 .apply();
 
@@ -157,7 +214,6 @@ public class BrowseFoodActivity extends AppCompatActivity {
                 });
 
                 card.addView(btnRequest);
-
                 foodContainer.addView(card);
             }
 
@@ -166,8 +222,11 @@ public class BrowseFoodActivity extends AppCompatActivity {
             );
 
             if (availableCount == 0) {
+
                 tvNoFood.setVisibility(View.VISIBLE);
+
             } else {
+
                 tvNoFood.setVisibility(View.GONE);
             }
 
@@ -180,7 +239,36 @@ public class BrowseFoodActivity extends AppCompatActivity {
         }
     }
 
-    // Method to create TextViews inside food cards
+    private boolean hasAlreadyRequested(String donationId) {
+
+        try {
+
+            JSONArray requests = new JSONArray(
+                    preferences.getString("requests", "[]")
+            );
+
+            for (int i = 0; i < requests.length(); i++) {
+
+                JSONObject request = requests.getJSONObject(i);
+
+                String savedId = request.optString("donationId");
+
+                String requester = request.optString("requester");
+
+                if (savedId.equals(donationId)
+                        && requester.equalsIgnoreCase(userRole)) {
+
+                    return true;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
     private void addText(
             LinearLayout card,
             String text,
@@ -192,16 +280,21 @@ public class BrowseFoodActivity extends AppCompatActivity {
         textView.setText(text);
         textView.setTextSize(size);
         textView.setTextColor(0xFF222222);
-
-        if (bold) {
-            textView.setTypeface(
-                    null,
-                    android.graphics.Typeface.BOLD
-            );
-        }
-
         textView.setPadding(0, 6, 0, 6);
 
+        if (bold) {
+            textView.setTypeface(null, Typeface.BOLD);
+        }
+
         card.addView(textView);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (preferences != null && foodContainer != null) {
+            loadAvailableFood();
+        }
     }
 }

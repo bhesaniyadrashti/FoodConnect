@@ -1,4 +1,4 @@
-package com.example.foodconnect;
+ package com.example.foodconnect;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -42,7 +42,6 @@ public class DonationRequestsActivity extends AppCompatActivity {
         requestContainer.removeAllViews();
 
         try {
-
             String savedData = preferences.getString("requests", "[]");
             requests = new JSONArray(savedData);
 
@@ -95,6 +94,7 @@ public class DonationRequestsActivity extends AppCompatActivity {
 
                     Button btnAccept = new Button(this);
                     btnAccept.setText("ACCEPT REQUEST");
+
                     btnAccept.setBackgroundTintList(
                             android.content.res.ColorStateList.valueOf(
                                     0xFF168447));
@@ -103,6 +103,7 @@ public class DonationRequestsActivity extends AppCompatActivity {
 
                     Button btnReject = new Button(this);
                     btnReject.setText("REJECT REQUEST");
+
                     btnReject.setBackgroundTintList(
                             android.content.res.ColorStateList.valueOf(
                                     0xFFD32F2F));
@@ -135,23 +136,142 @@ public class DonationRequestsActivity extends AppCompatActivity {
 
         try {
 
-            requests.getJSONObject(position).put("status", status);
+            JSONObject selectedRequest = requests.getJSONObject(position);
 
+            // Handle rejection
+            if (status.equals("Rejected")) {
+
+                if (!selectedRequest.optString("status", "Pending")
+                        .equals("Pending")) {
+                    Toast.makeText(this,
+                            "This request is no longer pending.",
+                            Toast.LENGTH_SHORT).show();
+                    loadRequests();
+                    return;
+                }
+
+                selectedRequest.put("status", "Rejected");
+
+                preferences.edit()
+                        .putString("requests", requests.toString())
+                        .apply();
+
+                Toast.makeText(this,
+                        "Request Rejected successfully!",
+                        Toast.LENGTH_SHORT).show();
+
+                loadRequests();
+                return;
+            }
+
+            // Handle acceptance
+            String donationId = selectedRequest.optString("donationId", "");
+
+            if (donationId.isEmpty()) {
+
+                Toast.makeText(this,
+                        "This is an older request. Please create a new request.",
+                        Toast.LENGTH_LONG).show();
+
+                return;
+            }
+
+            if (!selectedRequest.optString("status", "Pending")
+                    .equals("Pending")) {
+
+                Toast.makeText(this,
+                        "This request is no longer pending.",
+                        Toast.LENGTH_SHORT).show();
+
+                loadRequests();
+                return;
+            }
+
+            // Load donations
+            String donationData = preferences.getString("donations", "[]");
+            JSONArray donations = new JSONArray(donationData);
+
+            boolean donationFound = false;
+
+            // Find the matching donation
+            for (int i = 0; i < donations.length(); i++) {
+
+                JSONObject donation = donations.getJSONObject(i);
+
+                String savedDonationId =
+                        donation.optString("donationId", "");
+
+                if (savedDonationId.equals(donationId)) {
+
+                    String donationStatus =
+                            donation.optString("status", "Available");
+
+                    if (!donationStatus.equals("Available")) {
+
+                        Toast.makeText(this,
+                                "This food is already accepted or unavailable.",
+                                Toast.LENGTH_LONG).show();
+
+                        loadRequests();
+                        return;
+                    }
+
+                    // Mark donation as Accepted
+                    donation.put("status", "Accepted");
+
+                    donationFound = true;
+                    break;
+                }
+            }
+
+            if (!donationFound) {
+
+                Toast.makeText(this,
+                        "Donation not found. Please check again.",
+                        Toast.LENGTH_LONG).show();
+
+                return;
+            }
+
+            // Accept selected request
+            selectedRequest.put("status", "Accepted");
+
+            // Cancel all other pending requests for this donation
+            for (int i = 0; i < requests.length(); i++) {
+
+                JSONObject otherRequest = requests.getJSONObject(i);
+
+                String otherDonationId =
+                        otherRequest.optString("donationId", "");
+
+                String otherStatus =
+                        otherRequest.optString("status", "Pending");
+
+                if (otherDonationId.equals(donationId)
+                        && otherStatus.equals("Pending")
+                        && i != position) {
+
+                    otherRequest.put("status", "Cancelled");
+                }
+            }
+
+            // Save donations and requests
             preferences.edit()
+                    .putString("donations", donations.toString())
                     .putString("requests", requests.toString())
                     .apply();
 
             Toast.makeText(this,
-                    "Request " + status + " successfully!",
-                    Toast.LENGTH_SHORT).show();
+                    "Request Accepted! Other requests cancelled.",
+                    Toast.LENGTH_LONG).show();
 
             loadRequests();
 
         } catch (Exception e) {
 
             Toast.makeText(this,
-                    "Unable to update request",
-                    Toast.LENGTH_SHORT).show();
+                    "Unable to update request: " + e.getMessage(),
+                    Toast.LENGTH_LONG).show();
         }
     }
 
